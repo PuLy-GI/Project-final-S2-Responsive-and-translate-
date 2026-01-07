@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Phally Store - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 100%; /* Use a percentage of the viewport width */
+            /* max-width: 1200px; Optional: Prevents content from becoming too wide on very large screens for readability */
+            margin: 0 auto; /* Centers the container horizontally */
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 70px;
+            right: 10px;
+            z-index: 1000;
+            background: #fff;
+            padding: 2px 22px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .lang-toggle i {
+            margin-right: 5px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            /* max-width: 1200px; */
+            width: 88%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-family:'Freehand';
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+           
+            
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 20px;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+            
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: rgb(255, 255, 255);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/11.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            flex-direction: column;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s;
+            font-family: "Bebas Neue";
+        }
+
+        .hero h2 {
+            font-size: 1.5em;
+            margin-top: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: normal;
+            /* opacity: 1.5s; */
+            animation: fadeInUp 0.90s;
+            font-family: "Caveat";
+            
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Products Section */
+        .products-section {
+            /* max-width: 1200px; */
+            width: 88%;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #ffffff;
+            
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: #764ba2;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: #667eea;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle" onclick="toggleLanguage()">
+        <i class="fas fa-language"></i>
+        <span id="lang-text">ខ្មែរ</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="image/Logo.png" alt="Logo">
+            </div>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
+                <li><a href="Phone.html" data-en="Phone" data-km="ទូរស័ព្ទ">Phone</a></li>
+                <li><a href="Computer.html" data-en="Computer" data-km="កុំព្យូទ័រ">Computer</a></li>
+                <li><a href="Contact.html" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+    <h1 style="font-family:'Bayon', Bebas Neue;" data-en="Welcome to Modern Puly Store" data-km="សូមស្វាគមន៍មកកាន់ហាង ពូលី">Welcome to Modern Puly Store</h1>
+    <h2 style="font-family:'Bayon', Caveat;" data-en="You will get all the best products" data-km="អ្នកនឹងទទួលបានផលិតផលដែលល្អបំផុត">You will get all the best products</h2>
+</section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <h2 style="font-family:'Bayon';" class="section-title" data-en="Featured Products" data-km="ផលិតផលពិសេស">Featured Products</h2>
+        
+        <div class="products-grid">
+            <!-- iPhone Products -->
+            <div class="product-card">
+                <img src="iphone/4.png" alt="iPhone 4">
+                <div class="product-name">iPhone 4</div>
+                <div class="product-price">$17</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/GP63-788$.png" alt="MSI GP63">
+                <div class="product-name">MSI GP63</div>
+                <div class="product-price">$957</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/4s.png" alt="iPhone 4s">
+                <div class="product-name">iPhone 4s</div>
+                <div class="product-price">$20</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/MSI G63.png" alt="MSI G63">
+                <div class="product-name">MSI G63</div>
+                <div class="product-price">$857</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/5.png" alt="iPhone 5">
+                <div class="product-name">iPhone 5</div>
+                <div class="product-price">$25</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/MSI Gaming 853$.png" alt="MSI Gaming">
+                <div class="product-name">MSI Gaming</div>
+                <div class="product-price">$853</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/6.webp" alt="iPhone 6">
+                <div class="product-name">iPhone 6</div>
+                <div class="product-price">$30</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/7.png" alt="iPhone 7">
+                <div class="product-name">iPhone 7</div>
+                <div class="product-price">$27</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/MSI Gaming 888$.png" alt="MSI Gaming Blue">
+                <div class="product-name">MSI Gaming Blue</div>
+                <div class="product-price">$888</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/7 plus.png" alt="iPhone 7 Plus">
+                <div class="product-name">iPhone 7 Plus</div>
+                <div class="product-price">$29</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/X-1.png" alt="iPhone X">
+                <div class="product-name">iPhone X</div>
+                <div class="product-price">$80</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/MSI GE60 645$.png" alt="MSI GE60">
+                <div class="product-name">MSI GE60</div>
+                <div class="product-price">$645</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/xr.png" alt="iPhone XR">
+                <div class="product-name">iPhone XR</div>
+                <div class="product-price">$99</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/MSI katana 950$.png" alt="MSI Katana">
+                <div class="product-name">MSI Katana</div>
+                <div class="product-price">$950</div>
+            </div>
+            <div class="product-card">
+                <img src="iphone/11.png" alt="iPhone 11">
+                <div class="product-name">iPhone 11</div>
+                <div class="product-price">$250</div>
+            </div>
+            <div class="product-card">
+                <img src="computer/MSI Raider GE78 1520$.png" alt="MSI Raider">
+                <div class="product-name">MSI Raider GE78</div>
+                <div class="product-price">$1520</div>
+            </div>
+            <div class="product-card" data-price="29">
+                <img src="iphone/7 plus.png" alt="iPhone 7 Plus">
+                <div class="product-name">iPhone 7 Plus</div>
+                <div class="product-price">$29</div>
+            </div>
+            <div class="product-card" data-price="80">
+                <img src="iphone/X-1.png" alt="iPhone X">
+                <div class="product-name">iPhone X</div>
+                <div class="product-price">$80</div>
+            </div>
+            <div class="product-card" data-price="99">
+                <img src="iphone/xr.png" alt="iPhone XR">
+                <div class="product-name">iPhone XR</div>
+                <div class="product-price">$99</div>
+            </div>
+            <div class="product-card" data-price="120">
+                <img src="iphone/Xs.png" alt="iPhone Xs">
+                <div class="product-name">iPhone Xs</div>
+                <div class="product-price">$120</div>
+            </div>
+            <div class="product-card" data-price="125">
+                <img src="iphone/xs-max-gold.png" alt="iPhone Xs Max">
+                <div class="product-name">iPhone Xs Max Gold</div>
+                <div class="product-price">$125</div>
+            </div>
+            <div class="product-card" data-price="250">
+                <img src="iphone/11.png" alt="iPhone 11">
+                <div class="product-name">iPhone 11</div>
+                <div class="product-price">$250</div>
+            </div>
+            <div class="product-card" data-price="280">
+                <img src="iphone/11 Pro.jpg" alt="iPhone 11 Pro">
+                <div class="product-name">iPhone 11 Pro</div>
+                <div class="product-price">$280</div>
+            </div>
+            <div class="product-card" data-price="300">
+                <img src="iphone/11 promax.jpg" alt="iPhone 11 Pro Max">
+                <div class="product-name">iPhone 11 Pro Max</div>
+                <div class="product-price">$300</div>
+            </div>
+            <div class="product-card" data-price="310">
+                <img src="iphone/12 .jpg" alt="iPhone 12">
+                <div class="product-name">iPhone 12</div>
+                <div class="product-price">$310</div>
+            </div>
+            <div class="product-card" data-price="312">
+                <img src="iphone/12 pro.jpg" alt="iPhone 12 Pro">
+                <div class="product-name">iPhone 12 Pro</div>
+                <div class="product-price">$312</div>
+            </div>
+            <div class="product-card" data-price="957">
+                <img src="computer/GP63-788$.png" alt="MSI GP63">
+                <div class="product-name">MSI GP63</div>
+                <div class="product-price">$957</div>
+            </div>
+            <div class="product-card" data-price="857">
+                <img src="computer/MSI G63.png" alt="MSI G63">
+                <div class="product-name">MSI G63</div>
+                <div class="product-price">$857</div>
+            </div>
+            <div class="product-card" data-price="853">
+                <img src="computer/MSI Gaming 853$.png" alt="MSI Gaming">
+                <div class="product-name">MSI Gaming</div>
+                <div class="product-price">$853</div>
+            </div>
+            <div class="product-card" data-price="888">
+                <img src="computer/MSI Gaming 888$.png" alt="MSI Gaming Blue">
+                <div class="product-name">MSI Gaming Blue</div>
+                <div class="product-price">$888</div>
+            </div>
+            <div class="product-card" data-price="645">
+                <img src="computer/MSI GE60 645$.png" alt="MSI GE60">
+                <div class="product-name">MSI GE60</div>
+                <div class="product-price">$645</div>
+            </div>
+            <div class="product-card" data-price="999">
+                <img src="computer/MSI Unveils 999$.png" alt="MSI Unveils">
+                <div class="product-name">MSI Unveils</div>
+                <div class="product-price">$999</div>
+            </div>
+            <div class="product-card" data-price="1230">
+                <img src="computer/msi-raider 1230$.png" alt="MSI Raider">
+                <div class="product-name">MSI Raider Gaming</div>
+                <div class="product-price">$1230</div>
+            </div>
+            <div class="product-card" data-price="988">
+                <img src="computer/msi_nb_titan_18_ 999$.png" alt="MSI Titan">
+                <div class="product-name">MSI Titan</div>
+                <div class="product-price">$988</div>
+            </div>
+            <div class="product-card" data-price="873">
+                <img src="computer/MSI GF75 873$.png" alt="MSI GF75">
+                <div class="product-name">MSI GF75</div>
+                <div class="product-price">$873</div>
+            </div>
+            <div class="product-card" data-price="795">
+                <img src="computer/MSI GL63 795.png" alt="MSI GL63">
+                <div class="product-name">MSI GL63</div>
+                <div class="product-price">$795</div>
+            </div>
+            <div class="product-card" data-price="350">
+                <img src="iphone/12 Promax.jpg" alt="iPhone 12 Pro Max">
+                <div class="product-name">iPhone 12 Pro Max</div>
+                <div class="product-price">$350</div>
+            </div>
+            <div class="product-card" data-price="370">
+                <img src="iphone/13.png" alt="iPhone 13">
+                <div class="product-name">iPhone 13</div>
+                <div class="product-price">$370</div>
+            </div>
+            <div class="product-card" data-price="390">
+                <img src="iphone/13-Pro.png" alt="iPhone 13 Pro">
+                <div class="product-name">iPhone 13 Pro</div>
+                <div class="product-price">$390</div>
+            </div>
+            <div class="product-card" data-price="395">
+                <img src="iphone/13promax.jpg" alt="iPhone 13 Pro Max">
+                <div class="product-name">iPhone 13 Pro Max</div>
+                <div class="product-price">$395</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p data-en="Chan Phally - SETEC Institute" data-km="ចាន់ ផល្លី - វិទ្យាស្ថាន SETEC">Chan Phally - SETEC Institute</p>
+        <p data-en="Year I, Semester II - Web Design" data-km="ឆ្នាំទី១ ឆមាសទី២ - ការរចនាគេហទំព័រ">Year I, Semester II - Web Design</p>
+        <p data-en="Teacher: Visan" data-km="គ្រូ: វិសាន">Teacher: Visan</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'km' : 'en';
+            document.getElementById('lang-text').textContent = currentLang === 'en' ? 'ខ្មែរ' : 'English';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

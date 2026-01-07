@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Phally Store - Phones</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 70px;
+            right: 10px;
+            z-index: 1000;
+            background: #fff;
+            padding: 2px 22px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            /* max-width: 1200px; */
+            width: 88%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 20px;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-family:'Freehand';
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/33.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            /* animation: fadeInUp 1s; */
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s;
+        }
+
+        .products-section {
+            /* max-width: 1200px; */
+            width: 88%;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select, .filter-bar input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 200px;
+            font-family:'Freehand';
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff0000, #764ba2);
+            transform: scaleX(0);
+            
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            color: #667eea;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: #667eea;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-toggle" onclick="toggleLanguage()">
+        <i class="fas fa-language"></i>
+        <span id="lang-text">ខ្មែរ</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="image/Logo.png" alt="Logo">
+            </div>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
+                <li><a href="Phone.html" data-en="Phone" data-km="ទូរស័ព្ទ">Phone</a></li>
+                <li><a href="Computer.html" data-en="Computer" data-km="កុំព្យូទ័រ">Computer</a></li>
+                <li><a href="Contact.html" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 style="font-family:'Bayon','Bebas Neue'" data-en="Premium Smartphones Collection" data-km="ទូរស័ព្ទឆ្លាតវៃលំដាប់ខ្ពស់">Premium Smartphones Collection</h1>
+    </section>
+
+    <section class="products-section">
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search phones..." data-en-placeholder="Search phones..." data-km-placeholder="ស្វែងរកទូរស័ព្ទ...">
+            <select id="sortSelect">
+                <option value="default" data-en="Sort by" data-km="តម្រៀបតាម">Sort by</option>
+                <option value="price-low" data-en="Price: Low to High" data-km="តម្លៃ: ទាបទៅខ្ពស់">Price: Low to High</option>
+                <option value="price-high" data-en="Price: High to Low" data-km="តម្លៃ: ខ្ពស់ទៅទាប">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <div class="product-card" data-price="17">
+                <img src="iphone/4.png" alt="iPhone 4">
+                <div class="product-name">iPhone 4</div>
+                <div class="product-price">$17</div>
+            </div>
+            <div class="product-card" data-price="20">
+                <img src="iphone/4s.png" alt="iPhone 4s">
+                <div class="product-name">iPhone 4s</div>
+                <div class="product-price">$20</div>
+            </div>
+            <div class="product-card" data-price="25">
+                <img src="iphone/5.png" alt="iPhone 5">
+                <div class="product-name">iPhone 5</div>
+                <div class="product-price">$25</div>
+            </div>
+            <div class="product-card" data-price="30">
+                <img src="iphone/6.webp" alt="iPhone 6">
+                <div class="product-name">iPhone 6</div>
+                <div class="product-price">$30</div>
+            </div>
+            <div class="product-card" data-price="27">
+                <img src="iphone/7.png" alt="iPhone 7">
+                <div class="product-name">iPhone 7</div>
+                <div class="product-price">$27</div>
+            </div>
+            <div class="product-card" data-price="29">
+                <img src="iphone/7 plus.png" alt="iPhone 7 Plus">
+                <div class="product-name">iPhone 7 Plus</div>
+                <div class="product-price">$29</div>
+            </div>
+            <div class="product-card" data-price="80">
+                <img src="iphone/X-1.png" alt="iPhone X">
+                <div class="product-name">iPhone X</div>
+                <div class="product-price">$80</div>
+            </div>
+            <div class="product-card" data-price="99">
+                <img src="iphone/xr.png" alt="iPhone XR">
+                <div class="product-name">iPhone XR</div>
+                <div class="product-price">$99</div>
+            </div>
+            <div class="product-card" data-price="120">
+                <img src="iphone/Xs.png" alt="iPhone Xs">
+                <div class="product-name">iPhone Xs</div>
+                <div class="product-price">$120</div>
+            </div>
+            <div class="product-card" data-price="125">
+                <img src="iphone/xs-max-gold.png" alt="iPhone Xs Max">
+                <div class="product-name">iPhone Xs Max Gold</div>
+                <div class="product-price">$125</div>
+            </div>
+            <div class="product-card" data-price="250">
+                <img src="iphone/11.png" alt="iPhone 11">
+                <div class="product-name">iPhone 11</div>
+                <div class="product-price">$250</div>
+            </div>
+            <div class="product-card" data-price="280">
+                <img src="iphone/11 Pro.jpg" alt="iPhone 11 Pro">
+                <div class="product-name">iPhone 11 Pro</div>
+                <div class="product-price">$280</div>
+            </div>
+            <div class="product-card" data-price="300">
+                <img src="iphone/11 promax.jpg" alt="iPhone 11 Pro Max">
+                <div class="product-name">iPhone 11 Pro Max</div>
+                <div class="product-price">$300</div>
+            </div>
+            <div class="product-card" data-price="310">
+                <img src="iphone/12 .jpg" alt="iPhone 12">
+                <div class="product-name">iPhone 12</div>
+                <div class="product-price">$310</div>
+            </div>
+            <div class="product-card" data-price="312">
+                <img src="iphone/12 pro.jpg" alt="iPhone 12 Pro">
+                <div class="product-name">iPhone 12 Pro</div>
+                <div class="product-price">$312</div>
+            </div>
+            <div class="product-card" data-price="350">
+                <img src="iphone/12 Promax.jpg" alt="iPhone 12 Pro Max">
+                <div class="product-name">iPhone 12 Pro Max</div>
+                <div class="product-price">$350</div>
+            </div>
+            <div class="product-card" data-price="370">
+                <img src="iphone/13.png" alt="iPhone 13">
+                <div class="product-name">iPhone 13</div>
+                <div class="product-price">$370</div>
+            </div>
+            <div class="product-card" data-price="390">
+                <img src="iphone/13-Pro.png" alt="iPhone 13 Pro">
+                <div class="product-name">iPhone 13 Pro</div>
+                <div class="product-price">$390</div>
+            </div>
+            <div class="product-card" data-price="395">
+                <img src="iphone/13promax.jpg" alt="iPhone 13 Pro Max">
+                <div class="product-name">iPhone 13 Pro Max</div>
+                <div class="product-price">$395</div>
+            </div>
+            <div class="product-card" data-price="17">
+                <img src="iphone/4.png" alt="iPhone 4">
+                <div class="product-name">iPhone 4</div>
+                <div class="product-price">$17</div>
+            </div>
+            <div class="product-card" data-price="20">
+                <img src="iphone/4s.png" alt="iPhone 4s">
+                <div class="product-name">iPhone 4s</div>
+                <div class="product-price">$20</div>
+            </div>
+            <div class="product-card" data-price="25">
+                <img src="iphone/5.png" alt="iPhone 5">
+                <div class="product-name">iPhone 5</div>
+                <div class="product-price">$25</div>
+            </div>
+            <div class="product-card" data-price="30">
+                <img src="iphone/6.webp" alt="iPhone 6">
+                <div class="product-name">iPhone 6</div>
+                <div class="product-price">$30</div>
+            </div>
+            <div class="product-card" data-price="27">
+                <img src="iphone/7.png" alt="iPhone 7">
+                <div class="product-name">iPhone 7</div>
+                <div class="product-price">$27</div>
+            </div>
+            <div class="product-card" data-price="29">
+                <img src="iphone/7 plus.png" alt="iPhone 7 Plus">
+                <div class="product-name">iPhone 7 Plus</div>
+                <div class="product-price">$29</div>
+            </div>
+            <div class="product-card" data-price="80">
+                <img src="iphone/X-1.png" alt="iPhone X">
+                <div class="product-name">iPhone X</div>
+                <div class="product-price">$80</div>
+            </div>
+            <div class="product-card" data-price="99">
+                <img src="iphone/xr.png" alt="iPhone XR">
+                <div class="product-name">iPhone XR</div>
+                <div class="product-price">$99</div>
+            </div>
+            <div class="product-card" data-price="120">
+                <img src="iphone/Xs.png" alt="iPhone Xs">
+                <div class="product-name">iPhone Xs</div>
+                <div class="product-price">$120</div>
+            </div>
+            <div class="product-card" data-price="125">
+                <img src="iphone/xs-max-gold.png" alt="iPhone Xs Max">
+                <div class="product-name">iPhone Xs Max Gold</div>
+                <div class="product-price">$125</div>
+            </div>
+            <div class="product-card" data-price="250">
+                <img src="iphone/11.png" alt="iPhone 11">
+                <div class="product-name">iPhone 11</div>
+                <div class="product-price">$250</div>
+            </div>
+            <div class="product-card" data-price="280">
+                <img src="iphone/11 Pro.jpg" alt="iPhone 11 Pro">
+                <div class="product-name">iPhone 11 Pro</div>
+                <div class="product-price">$280</div>
+            </div>
+            <div class="product-card" data-price="300">
+                <img src="iphone/11 promax.jpg" alt="iPhone 11 Pro Max">
+                <div class="product-name">iPhone 11 Pro Max</div>
+                <div class="product-price">$300</div>
+            </div>
+            <div class="product-card" data-price="310">
+                <img src="iphone/12 .jpg" alt="iPhone 12">
+                <div class="product-name">iPhone 12</div>
+                <div class="product-price">$310</div>
+            </div>
+            <div class="product-card" data-price="312">
+                <img src="iphone/12 pro.jpg" alt="iPhone 12 Pro">
+                <div class="product-name">iPhone 12 Pro</div>
+                <div class="product-price">$312</div>
+            </div>
+            <div class="product-card" data-price="350">
+                <img src="iphone/12 Promax.jpg" alt="iPhone 12 Pro Max">
+                <div class="product-name">iPhone 12 Pro Max</div>
+                <div class="product-price">$350</div>
+            </div>
+            <div class="product-card" data-price="370">
+                <img src="iphone/13.png" alt="iPhone 13">
+                <div class="product-name">iPhone 13</div>
+                <div class="product-price">$370</div>
+            </div>
+            <div class="product-card" data-price="390">
+                <img src="iphone/13-Pro.png" alt="iPhone 13 Pro">
+                <div class="product-name">iPhone 13 Pro</div>
+                <div class="product-price">$390</div>
+            </div>
+            <div class="product-card" data-price="395">
+                <img src="iphone/13promax.jpg" alt="iPhone 13 Pro Max">
+                <div class="product-name">iPhone 13 Pro Max</div>
+                <div class="product-price">$395</div>
+            </div>
+            <div class="product-card" data-price="17">
+                <img src="iphone/4.png" alt="iPhone 4">
+                <div class="product-name">iPhone 4</div>
+                <div class="product-price">$17</div>
+            </div>
+            <div class="product-card" data-price="20">
+                <img src="iphone/4s.png" alt="iPhone 4s">
+                <div class="product-name">iPhone 4s</div>
+                <div class="product-price">$20</div>
+            </div>
+            <div class="product-card" data-price="25">
+                <img src="iphone/5.png" alt="iPhone 5">
+                <div class="product-name">iPhone 5</div>
+                <div class="product-price">$25</div>
+            </div>
+            <div class="product-card" data-price="30">
+                <img src="iphone/6.webp" alt="iPhone 6">
+                <div class="product-name">iPhone 6</div>
+                <div class="product-price">$30</div>
+            </div>
+            <div class="product-card" data-price="27">
+                <img src="iphone/7.png" alt="iPhone 7">
+                <div class="product-name">iPhone 7</div>
+                <div class="product-price">$27</div>
+            </div>
+            <div class="product-card" data-price="29">
+                <img src="iphone/7 plus.png" alt="iPhone 7 Plus">
+                <div class="product-name">iPhone 7 Plus</div>
+                <div class="product-price">$29</div>
+            </div>
+            <div class="product-card" data-price="80">
+                <img src="iphone/X-1.png" alt="iPhone X">
+                <div class="product-name">iPhone X</div>
+                <div class="product-price">$80</div>
+            </div>
+            <div class="product-card" data-price="99">
+                <img src="iphone/xr.png" alt="iPhone XR">
+                <div class="product-name">iPhone XR</div>
+                <div class="product-price">$99</div>
+            </div>
+            <div class="product-card" data-price="120">
+                <img src="iphone/Xs.png" alt="iPhone Xs">
+                <div class="product-name">iPhone Xs</div>
+                <div class="product-price">$120</div>
+            </div>
+            <div class="product-card" data-price="125">
+                <img src="iphone/xs-max-gold.png" alt="iPhone Xs Max">
+                <div class="product-name">iPhone Xs Max Gold</div>
+                <div class="product-price">$125</div>
+            </div>
+            <div class="product-card" data-price="250">
+                <img src="iphone/11.png" alt="iPhone 11">
+                <div class="product-name">iPhone 11</div>
+                <div class="product-price">$250</div>
+            </div>
+            <div class="product-card" data-price="280">
+                <img src="iphone/11 Pro.jpg" alt="iPhone 11 Pro">
+                <div class="product-name">iPhone 11 Pro</div>
+                <div class="product-price">$280</div>
+            </div>
+            <div class="product-card" data-price="300">
+                <img src="iphone/11 promax.jpg" alt="iPhone 11 Pro Max">
+                <div class="product-name">iPhone 11 Pro Max</div>
+                <div class="product-price">$300</div>
+            </div>
+            <div class="product-card" data-price="310">
+                <img src="iphone/12 .jpg" alt="iPhone 12">
+                <div class="product-name">iPhone 12</div>
+                <div class="product-price">$310</div>
+            </div>
+            <div class="product-card" data-price="312">
+                <img src="iphone/12 pro.jpg" alt="iPhone 12 Pro">
+                <div class="product-name">iPhone 12 Pro</div>
+                <div class="product-price">$312</div>
+            </div>
+            <div class="product-card" data-price="350">
+                <img src="iphone/12 Promax.jpg" alt="iPhone 12 Pro Max">
+                <div class="product-name">iPhone 12 Pro Max</div>
+                <div class="product-price">$350</div>
+            </div>
+            <div class="product-card" data-price="370">
+                <img src="iphone/13.png" alt="iPhone 13">
+                <div class="product-name">iPhone 13</div>
+                <div class="product-price">$370</div>
+            </div>
+            <div class="product-card" data-price="390">
+                <img src="iphone/13-Pro.png" alt="iPhone 13 Pro">
+                <div class="product-name">iPhone 13 Pro</div>
+                <div class="product-price">$390</div>
+            </div>
+            <div class="product-card" data-price="395">
+                <img src="iphone/13promax.jpg" alt="iPhone 13 Pro Max">
+                <div class="product-name">iPhone 13 Pro Max</div>
+                <div class="product-price">$395</div>
+            </div>
+            <div class="product-card" data-price="17">
+                <img src="iphone/4.png" alt="iPhone 4">
+                <div class="product-name">iPhone 4</div>
+                <div class="product-price">$17</div>
+            </div>
+            <div class="product-card" data-price="20">
+                <img src="iphone/4s.png" alt="iPhone 4s">
+                <div class="product-name">iPhone 4s</div>
+                <div class="product-price">$20</div>
+            </div>
+            <div class="product-card" data-price="25">
+                <img src="iphone/5.png" alt="iPhone 5">
+                <div class="product-name">iPhone 5</div>
+                <div class="product-price">$25</div>
+            </div>
+            <div class="product-card" data-price="30">
+                <img src="iphone/6.webp" alt="iPhone 6">
+                <div class="product-name">iPhone 6</div>
+                <div class="product-price">$30</div>
+            </div>
+            <div class="product-card" data-price="27">
+                <img src="iphone/7.png" alt="iPhone 7">
+                <div class="product-name">iPhone 7</div>
+                <div class="product-price">$27</div>
+            </div>
+            <div class="product-card" data-price="29">
+                <img src="iphone/7 plus.png" alt="iPhone 7 Plus">
+                <div class="product-name">iPhone 7 Plus</div>
+                <div class="product-price">$29</div>
+            </div>
+            <div class="product-card" data-price="80">
+                <img src="iphone/X-1.png" alt="iPhone X">
+                <div class="product-name">iPhone X</div>
+                <div class="product-price">$80</div>
+            </div>
+            <div class="product-card" data-price="99">
+                <img src="iphone/xr.png" alt="iPhone XR">
+                <div class="product-name">iPhone XR</div>
+                <div class="product-price">$99</div>
+            </div>
+            <div class="product-card" data-price="120">
+                <img src="iphone/Xs.png" alt="iPhone Xs">
+                <div class="product-name">iPhone Xs</div>
+                <div class="product-price">$120</div>
+            </div>
+            <div class="product-card" data-price="125">
+                <img src="iphone/xs-max-gold.png" alt="iPhone Xs Max">
+                <div class="product-name">iPhone Xs Max Gold</div>
+                <div class="product-price">$125</div>
+            </div>
+            <div class="product-card" data-price="250">
+                <img src="iphone/11.png" alt="iPhone 11">
+                <div class="product-name">iPhone 11</div>
+                <div class="product-price">$250</div>
+            </div>
+            <div class="product-card" data-price="280">
+                <img src="iphone/11 Pro.jpg" alt="iPhone 11 Pro">
+                <div class="product-name">iPhone 11 Pro</div>
+                <div class="product-price">$280</div>
+            </div>
+            <div class="product-card" data-price="300">
+                <img src="iphone/11 promax.jpg" alt="iPhone 11 Pro Max">
+                <div class="product-name">iPhone 11 Pro Max</div>
+                <div class="product-price">$300</div>
+            </div>
+            <div class="product-card" data-price="310">
+                <img src="iphone/12 .jpg" alt="iPhone 12">
+                <div class="product-name">iPhone 12</div>
+                <div class="product-price">$310</div>
+            </div>
+            <div class="product-card" data-price="312">
+                <img src="iphone/12 pro.jpg" alt="iPhone 12 Pro">
+                <div class="product-name">iPhone 12 Pro</div>
+                <div class="product-price">$312</div>
+            </div>
+            <div class="product-card" data-price="350">
+                <img src="iphone/12 Promax.jpg" alt="iPhone 12 Pro Max">
+                <div class="product-name">iPhone 12 Pro Max</div>
+                <div class="product-price">$350</div>
+            </div>
+            <div class="product-card" data-price="370">
+                <img src="iphone/13.png" alt="iPhone 13">
+                <div class="product-name">iPhone 13</div>
+                <div class="product-price">$370</div>
+            </div>
+            <div class="product-card" data-price="390">
+                <img src="iphone/13-Pro.png" alt="iPhone 13 Pro">
+                <div class="product-name">iPhone 13 Pro</div>
+                <div class="product-price">$390</div>
+            </div>
+            <div class="product-card" data-price="395">
+                <img src="iphone/13promax.jpg" alt="iPhone 13 Pro Max">
+                <div class="product-name">iPhone 13 Pro Max</div>
+                <div class="product-price">$395</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <p data-en="Chan Phally - SETEC Institute" data-km="ចាន់ ផល្លី - វិទ្យាស្ថាន SETEC">Chan Phally - SETEC Institute</p>
+        <p data-en="Year I, Semester II - Web Design" data-km="ឆ្នាំទី១ ឆមាសទី២ - ការរចនាគេហទំព័រ">Year I, Semester II - Web Design</p>
+        <p data-en="Teacher: Visan" data-km="គ្រូ: វិសាន">Teacher: Visan</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'km' : 'en';
+            document.getElementById('lang-text').textContent = currentLang === 'en' ? 'ខ្មែរ' : 'English';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            searchInput.placeholder = searchInput.getAttribute('data-' + currentLang + '-placeholder');
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const products = document.querySelectorAll('.product-card');
+            
+            products.forEach(product => {
+                const name = product.querySelector('.product-name').textContent.toLowerCase();
+                if (name.includes(searchTerm)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+
+        // Sort functionality
+        document.getElementById('sortSelect').addEventListener('change', function(e) {
+            const grid = document.getElementById('productsGrid');
+            const products = Array.from(grid.children);
+            
+            if (e.target.value === 'price-low') {
+                products.sort((a, b) => parseInt(a.dataset.price) - parseInt(b.dataset.price));
+            } else if (e.target.value === 'price-high') {
+                products.sort((a, b) => parseInt(b.dataset.price) - parseInt(a.dataset.price));
+            }
+            
+            products.forEach(product => grid.appendChild(product));
+        });
+    </script>
+</body>
+</html>

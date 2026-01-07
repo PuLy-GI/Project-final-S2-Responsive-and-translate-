@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Phally Store - Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bayon&family=Bebas+Neue&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 70px;
+            right: 10px;
+            z-index: 1000;
+            background: #fff;
+            padding: 2px 22px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.2);
+            padding: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            /* max-width: 1200px; */
+            width: 88%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 10px auto;
+            padding: 0 20px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 100px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid #676767;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-card h1 {
+            font-size: 2.5em;
+            color: #475cff;
+            margin-bottom: 10px;
+        }
+
+        .contact-card h2 {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: normal;
+            padding-bottom: 0;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .info-item {
+            background: #ffffff;
+            border: solid 1px;
+            border-color: #787878;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #5d5d5e;
+            color: white;
+        }
+
+        .info-item i {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-item:hover i {
+            color: white;
+        }
+
+        .info-item p {
+            margin: 5px 0;
+            font-size: 1em;
+            font-family:'Freehand';
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-family:'Freehand';
+        }
+
+        .social-btn:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .social-btn i {
+            font-size: 1.2em;
+        }
+
+        .map-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #ffffff;
+            border: solid 1px;
+            border-radius: 10px;
+        }
+
+        .map-section h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.2);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: rgba(102,126,234,0.95);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .contact-card {
+                padding: 30px 20px;
+            }
+
+            .contact-card h1 {
+                font-size: 2em;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-toggle" onclick="toggleLanguage()">
+        <i class="fas fa-language"></i>
+        <span id="lang-text">ខ្មែរ</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="image/Logo.png" alt="Logo">
+            </div>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
+                <li><a href="Phone.html" data-en="Phone" data-km="ទូរស័ព្ទ">Phone</a></li>
+                <li><a href="Computer.html" data-en="Computer" data-km="កុំព្យូទ័រ">Computer</a></li>
+                <li><a href="Contact.html" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+        <div class="contact-card">
+            <img src="image/profile.jpg" alt="Chan Phally" class="profile-image">
+            <h1 style="font-family:'Bayon';" data-en="CHAN PHALLY" data-km="ចាន់ ផល្លី">CHAN PHALLY</h1>
+            <h2 style="font-family:'Bayon';" data-en="Web Design Student" data-km="និស្សិតរចនាគេហទំព័រ">Web Design Student</h2>
+
+            <div class="contact-info">
+                <div  class="info-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <p data-en="SETEC Institute" data-km="វិទ្យាស្ថាន SETEC">SETEC Institute</p>
+                    <p  data-en="Year I, Semester II" data-km="ឆ្នាំទី១ ឆមាសទី២">Year I, Semester II</p>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>phally.chan@gmail.com</p>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p data-en="Phnom Penh, Cambodia" data-km="ភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា">Phnom Penh, Cambodia</p>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <p data-en="Teacher: Visan" data-km="គ្រូ: វិសាន">Teacher: Visan</p>
+                    <p data-en="Subject: Web Design" data-km="មុខវិជ្ជា: ការរចនាគេហទំព័រ">Subject: Web Design</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/" target="_blank" class="social-btn">
+                    <i class="fab fa-facebook"></i>
+                    <span data-en="Facebook" data-km="ហ្វេសប៊ុក">Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/mrr.ly.003?igsh=MTRjbmR5cGJ3YnQxYQ==" target="_blank" class="social-btn">
+                    <i class="fab fa-instagram"></i>
+                    <span data-en="Instagram" data-km="អ៊ីនស្តាក្រាម">Instagram</span>
+                </a>
+                <a href="https://web.telegram.org/k/#@Phally_24" target="_blank" class="social-btn">
+                    <i class="fab fa-telegram"></i>
+                    <span data-en="Telegram" data-km="តេឡេក្រាម">Telegram</span>
+                </a>
+            </div>
+
+            <div class="map-section">
+                <h3 data-en="Location" data-km="ទីតាំង">Location</h3>
+                <a href="https://www.google.com/maps/@11.9338138,104.3598084,8z" target="_blank" class="social-btn" style="display: inline-flex;">
+                    <i class="fas fa-map"></i>
+                    <span data-en="View on Google Maps" data-km="មើលនៅលើ Google Maps">View on Google Maps</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p data-en="© 2024 Modern Puly Store - All Rights Reserved" data-km="© 2024 ហាង ពូលី - រក្សាសិទ្ធិគ្រប់យ៉ាង">© 2026 Modern Puly Store - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'km' : 'en';
+            document.getElementById('lang-text').textContent = currentLang === 'en' ? 'ខ្មែរ' : 'English';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

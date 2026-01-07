@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Phally Store - Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .services-intro {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .services-intro h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .services-intro p {
+            font-size: 1.1em;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2em;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .features-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+
+        .features-section h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .feature-item i {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-top: 5px;
+        }
+
+        .feature-item:hover i {
+            color: white;
+        }
+
+        .feature-item div h4 {
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .feature-item div p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: #667eea;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .services-intro {
+                padding: 25px;
+            }
+
+            .service-card {
+                padding: 25px;
+            }
+
+            .features-section {
+                padding: 25px;
+            }
+
+            .cta-section {
+                padding: 40px 25px;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-toggle" onclick="toggleLanguage()">
+        <i class="fas fa-language"></i>
+        <span id="lang-text">ខ្មែរ</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="image/Logo.png" alt="Logo">
+            </div>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
+                <li><a href="Phone.html" data-en="Phone" data-km="ទូរស័ព្ទ">Phone</a></li>
+                <li><a href="Computer.html" data-en="Computer" data-km="កុំព្យូទ័រ">Computer</a></li>
+                <li><a href="Service.html" data-en="Services" data-km="សេវាកម្ម">Services</a></li>
+                <li><a href="Contact.html" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 data-en="Our Services" data-km="សេវាកម្មរបស់យើង">Our Services</h1>
+        <p data-en="Quality Products & Exceptional Customer Care" data-km="ផលិតផលគុណភាព និងការថែទាំអតិថិជនពិសេស">Quality Products & Exceptional Customer Care</p>
+    </section>
+
+    <div class="services-container">
+        <div class="services-intro">
+            <h2 data-en="Welcome to Phally Store" data-km="សូមស្វាគមន៍មកកាន់ហាង ហ្វាលី">Welcome to Phally Store</h2>
+            <p data-en="We are committed to providing you with the best technology products and outstanding service. Whether you're looking for the latest smartphones or powerful laptops, we have everything you need at competitive prices." data-km="យើងប្តេជ្ញាផ្តល់ជូនអ្នកនូវផលិតផលបច្ចេកវិទ្យាល្អបំផុត និងសេវាកម្មពិសេស។ មិនថាអ្នកកំពុងស្វែងរកទូរស័ព្ទថ្មីៗ ឬកុំព្យូទ័រកម្លាំងខ្លាំង យើងមានគ្រប់យ៉ាងដែលអ្នកត្រូវការក្នុងតម្លៃប្រកួតប្រជែង។">We are committed to providing you with the best technology products and outstanding service. Whether you're looking for the latest smartphones or powerful laptops, we have everything you need at competitive prices.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 data-en="Premium Smartphones" data-km="ទូរស័ព្ទទំនើប">Premium Smartphones</h3>
+                <p data-en="Wide selection of latest iPhone models from iPhone 4 to iPhone 13 Pro Max. All devices are carefully inspected and come with warranty." data-km="ជម្រើសទូលំទូលាយនៃម៉ូដែល iPhone ចុងក្រោយពី iPhone 4 ដល់ iPhone 13 Pro Max។ ឧបករណ៍ទាំងអស់ត្រូវបានពិនិត្យដោយប្រុងប្រយ័ត្ន និងមានការធានា។">Wide selection of latest iPhone models from iPhone 4 to iPhone 13 Pro Max. All devices are carefully inspected and come with warranty.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h3 data-en="Gaming Laptops" data-km="កុំព្យូទ័រហ្គេម">Gaming Laptops</h3>
+                <p data-en="High-performance MSI gaming laptops for gamers and professionals. From budget-friendly to premium models, find your perfect match." data-km="កុំព្យូទ័រហ្គេម MSI សម្រាប់អ្នកលេងហ្គេម និងអ្នកជំនាញ។ ពីម៉ូដែលតម្លៃសមរម្យដល់ម៉ូដែលខ្ពស់ ស្វែងរកការប្រកួតដ៏ល្អឥតខ្ចោះរបស់អ្នក។">High-performance MSI gaming laptops for gamers and professionals. From budget-friendly to premium models, find your perfect match.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 data-en="Warranty & Support" data-km="ការធានា និងជំនួយ">Warranty & Support</h3>
+                <p data-en="All products come with comprehensive warranty coverage. Our expert team provides technical support and after-sales service." data-km="ផលិតផលទាំងអស់មានការធានាគ្រប់ជ្រុងជ្រោយ។ ក្រុមអ្នកជំនាញរបស់យើងផ្តល់ការគាំទ្របច្ចេកទេស និងសេវាកម្មក្រោយការលក់។">All products come with comprehensive warranty coverage. Our expert team provides technical support and after-sales service.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3 data-en="Fast Delivery" data-km="ការដឹកជញ្ជូនលឿន">Fast Delivery</h3>
+                <p data-en="Quick and safe delivery throughout Phnom Penh. Free shipping on orders over $500. Track your order in real-time." data-km="ការដឹកជញ្ជូនលឿន និងសុវត្ថិភាពនៅទូទាំងរាជធានីភ្នំពេញ។ ដឹកជញ្ជូនឥតគិតថ្លៃលើការបញ្ជាទិញលើសពី $500។ តាមដានការបញ្ជាទិញរបស់អ្នកតាមពេលវេលាពិត។">Quick and safe delivery throughout Phnom Penh. Free shipping on orders over $500. Track your order in real-time.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3 data-en="Flexible Payment" data-km="ការទូទាត់ដោយភាពបត់បែន">Flexible Payment</h3>
+                <p data-en="Multiple payment options including cash, bank transfer, and installment plans. Making technology accessible for everyone." data-km="ជម្រើសការទូទាត់ច្រើនរួមទាំងសាច់ប្រាក់ ការផ្ទេរប្រាក់តាមធនាគារ និងផែនការរំលោះ។ ធ្វើឱ្យបច្ចេកវិទ្យាអាចចូលប្រើបានសម្រាប់មនុស្សគ្រប់គ្នា។">Multiple payment options including cash, bank transfer, and installment plans. Making technology accessible for everyone.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3 data-en="Trade-In Program" data-km="កម្មវិធីប្តូរ">Trade-In Program</h3>
+                <p data-en="Trade in your old device for credit towards a new purchase. Get the best value for your used electronics with our fair evaluation." data-km="ប្តូរឧបករណ៍ចាស់របស់អ្នកសម្រាប់ពិន្ទុឥណទានឆ្ពោះទៅការទិញថ្មី។ ទទួលបានតម្លៃល្អបំផុតសម្រាប់អេឡិចត្រូនិចដែលបានប្រើរបស់អ្នកជាមួយការវាយតម្លៃយុត្តិធម៌របស់យើង។">Trade in your old device for credit towards a new purchase. Get the best value for your used electronics with our fair evaluation.</p>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2 data-en="Why Choose Us?" data-km="ហេតុអ្វីជ្រើសរើសយើង?">Why Choose Us?</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4 data-en="Authentic Products" data-km="ផលិតផលពិត">Authentic Products</h4>
+                        <p data-en="100% genuine products" data-km="ផលិតផលពិត 100%">100% genuine products</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4 data-en="Best Prices" data-km="តម្លៃល្អបំផុត">Best Prices</h4>
+                        <p data-en="Competitive pricing" data-km="តម្លៃប្រកួតប្រជែង">Competitive pricing</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4 data-en="Expert Staff" data-km="បុគ្គលិកជំនាញ">Expert Staff</h4>
+                        <p data-en="Knowledgeable team" data-km="ក្រុមដែលមានចំណេះដឹង">Knowledgeable team</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4 data-en="Quality Assurance" data-km="ការធានាគុណភាព">Quality Assurance</h4>
+                        <p data-en="Tested & certified" data-km="បានធ្វើតេស្ត និងបញ្ជាក់">Tested & certified</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4 data-en="Customer Satisfaction" data-km="ការពេញចិត្តអតិថិជន">Customer Satisfaction</h4>
+                        <p data-en="5-star service" data-km="សេវាកម្ម 5 ផ្កាយ">5-star service</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4 data-en="After-Sales Support" data-km="ការគាំទ្រក្រោយការលក់">After-Sales Support</h4>
+                        <p data-en="Ongoing assistance" data-km="ការជំនួយបន្ត">Ongoing assistance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 data-en="Ready to Shop?" data-km="ត្រៀមខ្លួនរួចហើយទេ?">Ready to Shop?</h2>
+            <p data-en="Explore our collection of premium smartphones and powerful laptops today!" data-km="ស្វែងរកបណ្តុំផលិតផលទូរស័ព្ទទំនើប និងកុំព្យូទ័រកម្លាំងខ្លាំងរបស់យើងថ្ងៃនេះ!">Explore our collection of premium smartphones and powerful laptops today!</p>
+            <div class="cta-buttons">
+                <a href="Phone.html" class="cta-btn">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span data-en="Browse Phones" data-km="មើលទូរស័ព្ទ">Browse Phones</span>
+                </a>
+                <a href="Computer.html" class="cta-btn">
+                    <i class="fas fa-laptop"></i>
+                    <span data-en="Browse Computers" data-km="មើលកុំព្យូទ័រ">Browse Computers</span>
+                </a>
+                <a href="Contact.html" class="cta-btn">
+                    <i class="fas fa-envelope"></i>
+                    <span data-en="Contact Us" data-km="ទាក់ទងយើង">Contact Us</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <p data-en="Chan Phally - SETEC Institute" data-km="ច័ន្ទ ផល្លី - វិទ្យាស្ថាន SETEC">Chan Phally - SETEC Institute</p>
+        <p data-en="Year I, Semester II - Web Development" data-km="ឆ្នាំទី១ ឆមាសទី២ - ការអភិវឌ្ឍន៍គេហទំព័រ">Year I, Semester II - Web Development</p>
+        <p data-en="Teacher: Visan" data-km="គ្រូ: វិសាល">Teacher: Visan</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'km' : 'en';
+            document.getElementById('lang-text').textContent = currentLang === 'en' ? 'ខ្មែរ' : 'English';
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
